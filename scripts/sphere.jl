@@ -1,4 +1,4 @@
-# Flow around a sphere at Re=UR/ν=3700 on three domain sizes (validation case in the appendix).
+# Flow around a sphere at Re=U2R/ν=3700 on three domain sizes (validation case in the appendix).
 # Output: sphere_*.jld2 (drag histories) and the flow state of the smallest domain at tU/R=53
 # (sphere_320x128x128_t53.jld2), used by figure_A2 in figures/figures.jl
 include(joinpath(@__DIR__,"..","src","sphere.jl"))

@@ -330,13 +330,13 @@ In contrast, reflective boundary conditions induce extremely large blockage effe
         \centering
         \includegraphics[width=\textwidth]{fig/validation_sphere.png}
     \end{subfigure}
-    \caption{Sphere flow vortex wake and drag coefficient at $Re = 7400$ with a resolution of 44 cells per radius. (Left) Instantaneous and time-averaged drag coefficients for three domains, where $A$ is the domain frontal area. The time-averaged drag is obtained by averaging the last 100 convective times.
+    \caption{Sphere flow vortex wake and drag coefficient at $Re = 3700$ with a resolution of 44 cells per radius. (Left) Instantaneous and time-averaged drag coefficients for three domains, where $A$ is the domain frontal area. The time-averaged drag is obtained by averaging the last 100 convective times.
     (Right) Wake visualized by using $|\omega|R/U$ at time $tU/R=53$ for the entire $3.6D\times1.5D\times1.5D$ domain.}
     \label{fig:sphere}
 \end{figure}
 
-Second, a sphere of radius $R$ is immersed in a viscous incompressible flow and the flow is impulsively started with a uniform velocity $U$. The Reynolds number is set to $Re=U2R/\nu=7400$, we use a resolution of 44 cells per radius and use a domain size of $2.5C \times C \times C$ cells varied over $C\in[128,192,256]$. The wake grows and extends to the edge of even the largest computational domain once $t=U/R>12.5$, and we perform the simulations until convective time $tU/R=200$. The faster decay of the 3D Biot-Savart kernel allows us to use a subdomain half-width of only $\tilde S_3=2$ for 3D simulations. 
+Second, a sphere of radius $R$ is immersed in a viscous incompressible flow and the flow is impulsively started with a uniform velocity $U$. The Reynolds number is set to $Re=U2R/\nu=3700$, we use a resolution of 44 cells per radius and use a domain size of $2.5C \times C \times C$ cells varied over $C\in[128,192,256]$. The wake grows and extends to the edge of even the largest computational domain once $t=U/R>12.5$, and we perform the simulations until convective time $tU/R=200$. The faster decay of the 3D Biot-Savart kernel allows us to use a subdomain half-width of only $\tilde S_3=2$ for 3D simulations. 
 
-Fig.~\ref{fig:sphere} shows the drag coefficient when using the Biot-Savart boundary condition is insensitive to the domain size - even for domains only 50\% wider than the sphere diameter. The averaged drag over the last 100 convective time units is $C_D=0.38 \pm 0.004$ for all blockage ratios, which compares favorably to the DNS and LES simulation results obtained in \citep{Yun2006VorticalNumbers, Rodriguez2011Direct3700}. 
+Fig.~\ref{fig:sphere} shows the drag coefficient when using the Biot-Savart boundary condition is insensitive to the domain size - even for domains only 50\% wider than the sphere diameter. The averaged drag over the last 100 convective time units is $C_D=0.38 \pm 0.004$ for all blockage ratios, which compares favorably to the DNS results of \cite{Rodriguez2011Direct3700} and to the experimental correlation $C_D=0.39$ of \cite{Brown2003SphereRevisited}. 
 
 \end{document}

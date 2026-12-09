@@ -19,13 +19,13 @@
 \begin{comment}{1}
 Thank you to the author for updating the manuscript. Once again, I believe that the work is interesting, and the short appendix starts to communicate the benefits that this numerical method has for enabling smaller computational domains. However, the writing still feels condensed, especially for a JFM publication. Additional literature review, schematics, analysis and discussion would strengthen this paper and make it suitable for publication in JFM. It is appreciated that the authors have made the code open-source (though the repository was not reviewed here).
 \end{comment}
-\response{}
+\response{We thank the reviewer. In this revision we have added a schematic of the kirigami geometry, symmetry planes and kinematics (new Fig.~1), expanded the derivation of the flutter instability, expanded and corrected the review of parachute fluid-structure interaction, embedded-boundary methods and adaptive mesh refinement, clarified the resolution and domain-size definitions, and compared the sphere validation case with experimental data. Details are given in the responses below.}
 
 % Literature Review:
 \begin{comment}{2}
 The lit review is quite short, and should be expanded.
 \end{comment}
-\response{}
+\response{We have expanded the review of numerical methods for parachute and unbounded-domain simulations. The introduction now includes embedded-boundary simulations of parachute inflation (As'ad et al.\ 2025) and adaptive mesh refinement for fluid-structure interaction (Vanella et al.\ 2010), alongside the body-fitted, far-field and vortex-method references; see also our responses to comments 3 and 5.}
 
 
 \begin{comment}{3}
@@ -84,6 +84,6 @@ Line 213 onwards – the instability derivations and discussions should be expan
 \begin{comment}{13}
 Fig. 8 is very hard to read. “Compares favorably” $\rightarrow$ the LES and DNS results do show a decent difference. Why was a comparison against experimental data not included? E.g. something like https://doi.org/10.1061/(ASCE)0733-9372(2003)129:3(222)
 \end{comment}
-\response{}
+\response{We thank the reviewer for the reference. Evaluated at $Re=3700$, the correlation of Brown \& Lawler (2003) gives $C_D=0.39$, in agreement with the DNS of Rodriguez et al.\ (2011) and with our value $C_D=0.38$. The prior LES simulation seems to be the odd one out.This comparison has been added to the text.}
 
 \end{document}
