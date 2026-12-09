@@ -34,9 +34,9 @@ Associating As’ad et al 2025 with a body-fitted ALE mesh approach is incorrect
 \response{Thank you for the clarification on this work. As'ad et al. (2025) is now described as an embedded-boundary method using AMR and the homogenized treatment of gaps is now attributed only to the body-fitted ringsail simulations of Takizawa et al.}
 
 \begin{comment}{4}
-In general, there are numerous immersed boundary solvers that could resolve the geometry being considered in this work. What is new, is the vorticity based approach to enable smaller computational domains.
+In general, there are numerous immersed boundary solvers that could resolve the geometry being considered in this work. What is new is the vorticity based approach to enable smaller computational domains.
 \end{comment}
-\response{This is partly correct, many immersed-boundary methods can be used to immerse these kind of structures. However, in some previous work, see Lauber \emph{et al.} (2022), we showed that only a few method can accurately capture the added-mass force for impulsive case. The method we use is one that was developed specifically to properly deal with these thin, dynamic immersed surfaces under impulsive loads and fluid-structure interaction. There has been some more recent work dealing with these effects in immersed-boundary methods, see 10.1016/j.jcp.2024.113057.
+\response{The domain boundary method is the new contribution, we agree. As a point of clarification, in Lauber \emph{et al.} (2022) we show that only a few immersed boundary method can accurately capture the added-mass force correctly. The method we use is one that was developed specifically to properly deal with these thin, dynamic immersed surfaces under impulsive loads and fluid-structure interaction. There has been some more recent work dealing with these effects in immersed-boundary methods, see 10.1016/j.jcp.2024.113057.
 We have made clear in the manuscript that we rely on this capability of the method.}
 
 \begin{comment}{5}
