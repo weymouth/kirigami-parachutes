@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsfonts}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\newenvironment{comment}[1]{\vspace{4mm}\par\noindent\textbf{Comment #1:}\begin{quote}\itshape}{\end{quote}}
+\newcommand{\response}[1]{\par\noindent\textbf{Response:} #1}
+
+\title{Response to Reviewer 1}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+
+
+\begin{comment}{1}
+Thank you to the author for updating the manuscript. Once again, I believe that the work is interesting, and the short appendix starts to communicate the benefits that this numerical method has for enabling smaller computational domains. However, the writing still feels condensed, especially for a JFM publication. Additional literature review, schematics, analysis and discussion would strengthen this paper and make it suitable for publication in JFM. It is appreciated that the authors have made the code open-source (though the repository was not reviewed here).
+\end{comment}
+\response{}
+
+% Literature Review:
+\begin{comment}{2}
+The lit review is quite short, and should be expanded.
+\end{comment}
+\response{}
+
+
+\begin{comment}{3}
+Associating As’ad et al 2025 with a body-fitted ALE mesh approach is incorrect. In that work, ALE is only used to capture the rigid body motion of the parachute system, and the simulation primarily consists of an Embedded Surface (Immersed Boundary) representation of the parachute. Geometric permeability (gaps) are resolved in the solver, and reduced order models are only used for fabric permeability (e.g. https://doi.org/10.2514/1.J065509). “Small-scale” gaps in these ~20 m diameter parachutes refer to micron-sized pores in the material.
+\end{comment}
+\response{}
+
+\begin{comment}{4}
+In general, there are numerous immersed boundary solvers that could resolve the geometry being considered in this work. What is new, is the vorticity based approach to enable smaller computational domains.
+\end{comment}
+\response{This is partly correct, many immersed-boundary methods can be used to immerse these kind of structures. However, in some previous work, see Lauber \emph{et al.} (2022), we showed that only a few method can accurately capture the added-mass force for impulsive case. The method we use is one that was developed specifically to properly deal with these thin, dynamic immersed surfaces under impulsive loads and fluid-structure interaction. There has been some more recent work dealing with these effects in immersed-boundary methods, see 10.1016/j.jcp.2024.113057.
+We have made clear in the manuscript that we rely on this capability of the method.}
+
+\begin{comment}{5}
+The introduction seems to dismiss the use of AMR based on one 2002 paper citation “and others,” while the use of AMR to enable very large domains is a common practice. Unless there is data to support how different a traditional IB/AMR simulation would be for this scenario, the phrasing of this section should be changed. The approach used in the paper is interesting and a useful alternative to IB/AMR/large domains, but the authors have not demonstrated how significant of a difference this really is. Even in Fig. 7, results for the largest domain are nearly identical for the method used in this paper.
+\end{comment}
+\response{}
+
+\begin{comment}{6}
+Fig. 1 – is the $HR$ label correct?
+\end{comment}
+\response{Yes, that label is correct, the $H$ factor scales the parachute's radius $R$.}
+
+\begin{comment}{7}
+Lines 93 – 95 are unclear. A schematic showing the symmetry and definition of $\theta_B$, etc should be included.
+\end{comment}
+\response{}
+
+\begin{comment}{8}
+Line 141 – “execute any backend”?
+\end{comment}
+\response{We have adjusted the text to specify that we mean that the code can be executed \emph{on} any backend (i.e. CUDA, Metal, etc.)}
+
+\begin{comment}{9}
+Shorthands like “R = 171 resolution” should be explained first … 171 cells per radius.
+\end{comment}
+\response{We have adjusted all reference to $R=171$, or similar, to clearly state that this means \emph{cells per radius}, or else, where applicable.}
+
+\begin{comment}{10}
+Line 157 – it should be stated that the L2 norm is based on the 256 cells/radius result
+\end{comment}
+\response{This is indeed correct, we have explicitly stated that our $L_2$-norm uses the case with 256 cells per radius as the reference solution.}
+
+\begin{comment}{11}
+Figure 5 caption – is domain size used interchangeably with resolution? Above the plots, three different mesh resolutions are included, not domain sizes.
+\end{comment}
+\response{We understand the confusion, domain size here is specified in number of cells in each dimensions, with a fixed resolution of $R=256/3\sim84$ on the parachute. This corresponds to domain size of $(4R,2R,9R/4)$, $(9R,6R,9R/2)$ and $(12R,6R,9R/2)$. We have made it clear that the resolution is constant and that these are indeed doain size in the manuscript.}
+
+\begin{comment}{12}
+Line 213 onwards – the instability derivations and discussions should be expanded.
+\end{comment}
+\response{}
+
+\begin{comment}{13}
+Fig. 8 is very hard to read. “Compares favorably” $\rightarrow$ the LES and DNS results do show a decent difference. Why was a comparison against experimental data not included? E.g. something like https://doi.org/10.1061/(ASCE)0733-9372(2003)129:3(222)
+\end{comment}
+\response{}
+
+\end{document}
