@@ -7,6 +7,7 @@ Nr, H, theta, elev = 8, 1.0, 0.25, 0.35      # rings, deployment, tilt, view ele
 out = []
 add = out.append
 f = lambda x: f"{x:.1f}"
+FS = 1.3                                      # label font scale
 
 def line(p, q, w=1.0, dash=None, arrow=False, both=False, col="black"):
     s = f'<line x1="{f(p[0])}" y1="{f(p[1])}" x2="{f(q[0])}" y2="{f(q[1])}" stroke="{col}" stroke-width="{w}"'
@@ -15,9 +16,10 @@ def line(p, q, w=1.0, dash=None, arrow=False, both=False, col="black"):
     if both: s += ' marker-start="url(#arrow)"'
     add(s + "/>")
 
-def text(p, s, size=12, anchor="middle"):
-    add(f'<text x="{f(p[0])}" y="{f(p[1])}" font-family="Times New Roman" font-style="italic" '
-        f'font-size="{size}" text-anchor="{anchor}" stroke="white" stroke-width="3" paint-order="stroke">{s}</text>')
+def text(p, s, size=12, anchor="middle", italic=True):
+    style = "italic" if italic else "normal"
+    add(f'<text x="{f(p[0])}" y="{f(p[1])}" font-family="Times New Roman" font-style="{style}" '
+        f'font-size="{FS*size:.1f}" text-anchor="{anchor}" stroke="white" stroke-width="3" paint-order="stroke">{s}</text>')
 
 def arc(c, r, a0, a1, w=1.0, col="black"):   # angles in radians, counter-clockwise on the page
     p0 = (c[0] + r*cos(a0), c[1] - r*sin(a0)); p1 = (c[0] + r*cos(a1), c[1] - r*sin(a1))
@@ -25,10 +27,11 @@ def arc(c, r, a0, a1, w=1.0, col="black"):   # angles in radians, counter-clockw
     add(f'<path d="M {f(p0[0])} {f(p0[1])} A {f(r)} {f(r)} 0 {large} 0 {f(p1[0])} {f(p1[1])}" '
         f'stroke="{col}" stroke-width="{w}" fill="none"/>')
 
-sub = lambda s: f'<tspan baseline-shift="sub" font-size="8.5">{s}</tspan>'
+sub = lambda s: f'<tspan baseline-shift="sub" font-size="{FS*8.5:.1f}">{s}</tspan>'
 calB = '<tspan font-family="Cambria Math" font-style="normal">\U0001D4D1</tspan>'
+up = lambda s: f'<tspan font-style="normal">{s}</tspan>'
 bold = lambda s: f'<tspan font-weight="bold">{s}</tspan>'
-ehat = lambda i: f'ê{sub(i)}'
+ehat = lambda i: f'ê{sub(up(i))}'
 
 def bridges(i):
     """Azimuths where ring i is joined to ring i+1 (ring i+1 sits at its inner level there)."""
@@ -55,18 +58,18 @@ line((lw[0] + 6, lw[1] + 3), (c[0] + (i-0.5)*w*cos(a), c[1] - (i-0.5)*w*sin(a)),
 text(lw, f"w = R/N{sub('r')}", size=11, anchor="end")
 for i in (1, 2, Nr):
     r = (i - 0.5)*w; a = -0.39*pi
-    text((c[0] + r*cos(a), c[1] - r*sin(a) + 3.5), "N" + sub("r") if i == Nr else str(i), size=9.5)
+    text((c[0] + r*cos(a), c[1] - r*sin(a) + 3.5), "N" + sub("r") if i == Nr else str(i), size=9.5, italic=i == Nr)
 r = 3*w; a = -0.39*pi
-text((c[0] + r*cos(a), c[1] - r*sin(a) + 3.5), "…", size=9.5)
+text((c[0] + r*cos(a), c[1] - r*sin(a) + 3.5), "…", size=9.5, italic=False)
 p = (c[0] + 6*w*cos(0.1*pi), c[1] - 6*w*sin(0.1*pi))                 # call-outs
 line((c[0] + 1.18*R, c[1] - 0.62*R), p, w=0.5)
-text((c[0] + 1.2*R, c[1] - 0.66*R), "cut", size=11, anchor="start")
+text((c[0] + 1.2*R, c[1] - 0.66*R), "cut", size=11, anchor="start", italic=False)
 p = (c[0] + 6*w, c[1])
 line((c[0] + 1.18*R, c[1] + 0.45*R), p, w=0.5)
-text((c[0] + 1.2*R, c[1] + 0.50*R), "bridge", size=11, anchor="start")
+text((c[0] + 1.2*R, c[1] + 0.50*R), "bridge", size=11, anchor="start", italic=False)
 o = (20, 300)
 line(o, (o[0] + 28, o[1]), arrow=True); text((o[0] + 38, o[1] + 4), ehat(2))
-line(o, (o[0], o[1] - 28), arrow=True); text((o[0], o[1] - 33), ehat(3))
+line(o, (o[0], o[1] - 28), arrow=True); text((o[0], o[1] - 38), ehat(3))
 # inset: a single ring seen edge-on, at the same scale as the plan view
 t0, t = (255, 296), 0.02*R
 add(f'<rect x="{t0[0]}" y="{f(t0[1]-t)}" width="{f(w)}" height="{f(t)}" fill="#999999" stroke="none"/>')
@@ -74,8 +77,8 @@ line((t0[0], t0[1] - 10), (t0[0] + w, t0[1] - 10), w=0.5, both=True)
 text((t0[0] + w/2, t0[1] - 14), "w", size=10)
 line((t0[0] + w + 6, t0[1] - t - 10), (t0[0] + w + 6, t0[1] - t), w=0.5, arrow=True)
 line((t0[0] + w + 6, t0[1] + 10), (t0[0] + w + 6, t0[1]), w=0.5, arrow=True)
-text((t0[0] + w + 10, t0[1] + 2), "0.02R", size=10, anchor="start")
-text((5, 18), "(a)", size=13, anchor="start")
+text((t0[0] + w + 10, t0[1] + 2), '0.02<tspan font-style="italic">R</tspan>', size=10, anchor="start", italic=False)
+text((5, 18), "(a)", size=13, anchor="start", italic=False)
 
 # --- (b) deployed, tilted parachute --------------------------------------------------
 R = 145; dH = R*H/Nr**2; N0 = (545, 262)
@@ -113,7 +116,7 @@ line(nose, (nose[0], nose[1] - 1.35*R*H*cos(elev)), w=0.6, dash="6,3")       # v
 line(nose, top, w=0.8, dash="8,2,2,2")                                      # body axis
 ra = 1.2*R*H*cos(elev)
 add(f'<path d="M {f(nose[0])} {f(nose[1]-ra)} A {f(ra)} {f(ra)} 0 0 1 {f(nose[0]+ra*sin(theta))} {f(nose[1]-ra*cos(theta))}" stroke="black" stroke-width="0.8" fill="none"/>')
-text((nose[0] + ra*sin(theta/2) + 4, nose[1] - ra*cos(theta/2) - 6), f'θ{sub(calB)}')
+text((nose[0] + ra*sin(theta/2) + 4, nose[1] - ra*cos(theta/2) - 10), f'θ{sub(calB)}')
 d0, d1 = screen(lab(0, -R - 14, 0))[0], screen(lab(R*H, -R - 14, 0))[0]
 line(d0, d1, w=0.6, both=True); text(((d0[0]+d1[0])/2 - 14, (d0[1]+d1[1])/2 + 4), "HR")
 add(f'<circle cx="{f(nose[0])}" cy="{f(nose[1])}" r="5" fill="black"/>')
@@ -126,12 +129,12 @@ base = (680, 45); u = (0.3*65, 65); tip = (base[0] + u[0], base[1] + u[1])
 line(base, tip, w=1.3, arrow=True)
 line(base, (base[0], tip[1]), w=0.6, dash="3,2", arrow=True); line((base[0], tip[1]), tip, w=0.6, dash="3,2")
 text((tip[0] + 3, base[1] + 10), bold("u") + sub(calB), anchor="start")
-text((base[0] - 4, base[1] + u[1]/2 + 4), "u" + sub(calB + ",1"), anchor="end")
-text(((base[0] + tip[0])/2, tip[1] + 14), "u" + sub(calB + ",2"))
+text((base[0] - 4, base[1] + u[1]/2 + 4), "u" + sub(calB + "," + up(1)), anchor="end")
+text(((base[0] + tip[0])/2, tip[1] + 14), "u" + sub(calB + "," + up(2)))
 o = (680, 300)
 line(o, (o[0] + 28, o[1]), arrow=True); text((o[0] + 38, o[1] + 4), ehat(2))
 line((o[0], o[1] - 28), o, arrow=True); text((o[0] - 6, o[1] - 14), ehat(1), anchor="end")
-text((355, 18), "(b)", size=13, anchor="start")
+text((355, 18), "(b)", size=13, anchor="start", italic=False)
 
 W, Hh = 740, 315
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{Hh}" viewBox="0 0 {W} {Hh}">
