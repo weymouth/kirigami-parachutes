@@ -31,7 +31,7 @@ The lit review is quite short, and should be expanded.
 \begin{comment}{3}
 Associating As’ad et al 2025 with a body-fitted ALE mesh approach is incorrect. In that work, ALE is only used to capture the rigid body motion of the parachute system, and the simulation primarily consists of an Embedded Surface (Immersed Boundary) representation of the parachute. Geometric permeability (gaps) are resolved in the solver, and reduced order models are only used for fabric permeability (e.g. https://doi.org/10.2514/1.J065509). “Small-scale” gaps in these ~20 m diameter parachutes refer to micron-sized pores in the material.
 \end{comment}
-\response{}
+\response{Thank you for the clarification on this work. As'ad et al. (2025) is now described as an embedded-boundary method using AMR and the homogenized treatment of gaps is now attributed only to the body-fitted ringsail simulations of Takizawa et al.}
 
 \begin{comment}{4}
 In general, there are numerous immersed boundary solvers that could resolve the geometry being considered in this work. What is new, is the vorticity based approach to enable smaller computational domains.
@@ -42,7 +42,9 @@ We have made clear in the manuscript that we rely on this capability of the meth
 \begin{comment}{5}
 The introduction seems to dismiss the use of AMR based on one 2002 paper citation “and others,” while the use of AMR to enable very large domains is a common practice. Unless there is data to support how different a traditional IB/AMR simulation would be for this scenario, the phrasing of this section should be changed. The approach used in the paper is interesting and a useful alternative to IB/AMR/large domains, but the authors have not demonstrated how significant of a difference this really is. Even in Fig. 7, results for the largest domain are nearly identical for the method used in this paper.
 \end{comment}
-\response{}
+\response{Apologies for the confusion. We agree that adaptive mesh refinement is a common and effective way to reach large domains and we did not intend to dismiss it. We have rephrased this sentence in the introduction to make this explicit. Indeed, the two techniques should be complementary, although that's outside the scope of this paper.
+
+Regarding Fig.~7 (now Fig.~8), the reviewer is correct that conventional reflective conditions recover nearly the same result on the largest domain. This is the point of the comparison: such boundary conditions need a very large domain to do so, while the Biot-Savart condition gives the same result on the smallest grid.}
 
 \begin{comment}{6}
 Fig. 1 – is the $HR$ label correct?
