@@ -247,20 +247,22 @@ This instability is due to side-slip and pitch flutter. Scaling all velocities b
     + \tfrac 12C_M'\,(\theta-v_{\cal B}) = 0,
 \end{equation}
 %
-where $m^* = (m+m_{22})/\rho R^3$ and $I^* = (I+m_{66})/\rho R^5$ are the scaled effective linear and rotational inertia, $v_{\cal B}=u_{{\cal B},2}/U$ is the scaled horizontal velocity making $\theta-v_{\cal B}$ the flow angle relative to the parachute centerline, $C_\Omega$ is the rotational damping, and $C_L'$, $C_M'$ are the side-force and moment derivatives with respect to angle. We have neglected the cross-coupling added mass $m_{26}$ and the offset of $\bm x_c$ behind the nose; these modify the static stability but don't clarify the observed flutter mechanism. 
+where $m^* = (m+m_{22})/\rho R^3$ and $I^* = (I+m_{66})/\rho R^5$ are the scaled effective linear and rotational inertia, $v_{\cal B}=u_{{\cal B},2}/U$ is the scaled horizontal velocity making $\theta-v_{\cal B}$ the flow angle relative to the parachute centerline, $C_\Omega$ is the rotational damping, and $C_L'$, $C_M'$ are the side-force and moment derivatives with respect to angle. We have neglected the cross-coupling added mass $m_{26}$ and the offset of $\bm x_c$ behind the nose; these modify the static stability but don't clarify the observed flutter mechanism.
 
-Substituting perturbations of the form $v_{\cal B},\theta\sim e^{i\omega_n t}$ and combining the equations gives
-% \begin{gather*} # switch pi for 1 if needed
-%     (m^* i\omega_n-\frac \pi 2 C_L')\, v_{\cal B} = -\frac \pi 2 C_L' \theta\\
-%     (\frac \pi 2 C_M'-I^*\omega_n^2+i\omega_n C_\Omega)\,\theta = \frac \pi 2C_M'\ v_{\cal B}\\
-%     (m^*+\frac i\omega_n\frac \pi 2 C_L')\,(\frac \pi 2 C_M'-I^*\omega_n^2+i\omega_n C_\Omega)\,\theta = \frac i\omega_n \left(\frac \pi 2\right)^2 C_M' C_L' \theta \\
-%     m^*\left(\frac \pi 2 C_M'-\frac \pi 2 \frac{C_L'C_\Omega}{m^*}-\omega_n^2 I^* \right)\,\theta+
-%     i\omega_n\left(m^*C_\Omega-\frac \pi 2 I^*C_L'\right)\,\theta=0
-% \end{gather*}
+Substituting perturbations of the form $v_{\cal B},\theta\sim e^{\lambda t}$ gives
+\begin{gather*}
+    (m^*\lambda-\tfrac 12 C_L')\, v_{\cal B} = -\tfrac 12 C_L'\, \theta, \qquad
+    (I^*\lambda^2+C_\Omega\lambda+\tfrac 12 C_M')\,\theta = \tfrac 12 C_M'\, v_{\cal B},
+\end{gather*}
+and eliminating $v_{\cal B}$ gives the characteristic equation
 \begin{equation}
-    \ddot\theta + 2\zeta\omega_n\,\dot\theta+\omega_n^2\,\theta = 0 \quad\text{with}\quad 2\zeta\omega_n=\frac{C_\Omega}{I^*}- \frac{C_L'}{2m^*}\,,\quad \omega_n^2=\frac{C_M'm^*-C_L'C_\Omega}{2I^*m^*}
+    \lambda\left[m^*I^*\lambda^2 + \left(m^*C_\Omega-\tfrac 12 I^*C_L'\right)\lambda + \tfrac 12\left(m^*C_M'-C_L'C_\Omega\right)\right] = 0.
 \end{equation}
-meaning the coupled side-slip and rotation will lead to a flutter instability when
+The root $\lambda=0$ is neutral: a parachute aligned with its relative flow, $\theta=v_{\cal B}$, feels no side force or moment. The remaining roots describe a damped oscillator
+\begin{equation}
+    \ddot\theta + 2\zeta\omega_n\,\dot\theta+\omega_n^2\,\theta = 0 \quad\text{with}\quad 2\zeta\omega_n=\frac{C_\Omega}{I^*}- \frac{C_L'}{2m^*}\,,\quad \omega_n^2=\frac{C_M'm^*-C_L'C_\Omega}{2I^*m^*}.
+\end{equation}
+For a heavy parachute, $m^*\to\infty$, the side-slip is suppressed and this reduces to a damped weathervane, which is always stable. With side-slip, the static condition $\omega_n^2>0$ is easily met as $C_M'$ is large, but the coupled side-slip and rotation will lead to a flutter instability when
 \begin{equation}
     C_L'\,I^* > 2C_\Omega\, m^*. \label{eq:flutter}
 \end{equation}
