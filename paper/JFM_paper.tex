@@ -58,6 +58,13 @@ In this paper, we enable long-time free-fall simulations in effectively infinite
 
 \begin{figure}
     \centering
+    \includegraphics[width=\textwidth]{fig/schematic.pdf}
+    \caption{Schematic of the idealized kirigami parachute. (a) Flat cut pattern of $N_r$ rings of width $w=R/N_r$, shown for $N_r=8$. Concentric cuts separate neighboring rings everywhere except at four bridges, which alternate in azimuth from one ring to the next. The pattern is mirror symmetric about the $\hat e_2$ axis and the dotted lines. The inset shows a single ring edge-on at the same scale, with the thickness $0.02R$ used in the simulations. (b) Deployed parachute with $H=1$, pitched by $\theta_\mathcal{B}$ from the vertical $\hat e_1$, showing the payload $m_p$ at the nose, the center of mass $\bm x_c$, the deployment height $HR$, and the body velocity $\bm u_\mathcal{B}$.}
+    \label{fig:schematic}
+\end{figure}
+
+\begin{figure}
+    \centering
     % \vspace{3mm}
     \begin{tikzpicture}
         \node[anchor=south west,inner sep=0] (img) at (0,0)
@@ -90,7 +97,7 @@ In this paper, we enable long-time free-fall simulations in effectively infinite
 
 \noindent Studies on the reconfiguration kinematics of paper kirigami show that the deployment is very rapid and that the resulting stable parachute shapes are roughly parabolic \citep{Carleton2024KirigamiFlow,Lamoureux2025SimulatingDrag}. In this study we take advantage of the difference in time scales between reconfiguration and flight dynamics to use a rigid deployed shape rather than model the reconfiguration dynamically. This allows us to vary the geometric parameters independently, studying their impact on the fluid forces and moments and the resulting flight stability.
 
-Our idealized kirigami parachute consists of a set of $N_r$ concentric rings of vanishing thickness and equal width, filling a circular disk of radius $R$, Fig.~\ref{fig:kirigami}. Adjacent rings are connected at only four places along the azimuthal direction, allowing them to separate between these points. The mean offset between rings follows a parabolic deployment profile $x(r) = H r^2/R$ where $H$ is the deployment height-to-radius ratio.
+Our idealized kirigami parachute consists of a set of $N_r$ concentric rings of vanishing thickness and equal width, filling a circular disk of radius $R$, Fig.~\ref{fig:schematic}(a). Adjacent rings are connected at only four places along the azimuthal direction, allowing them to separate between these points. The mean offset between rings follows a parabolic deployment profile $x(r) = H r^2/R$ where $H$ is the deployment height-to-radius ratio.
 
 The kinematics of the free-falling kirigami parachute are obtained by solving the conservation of linear and angular momentum:
 \begin{equation}\label{eq:motion}
@@ -113,7 +120,7 @@ over the body boundary $\partial \mathcal{B}$, where the pressure $p$ and veloci
 \end{equation}
 and where $\rho,\nu$ are the fluid's density and viscosity and $\Omega$ is the fluid domain, see Fig.~\ref{Fig_2}. 
 
-Our kirigami shape has mirror symmetry in the downstream view, Fig.\ref{fig:kirigami}, and therefore eqs.~\ref{eq:navier-strokes} and \ref{eq:motion} admit an exact solution with the descent motion limited to one vertical plane as long as the initial perturbation is confined to that plane. This reduction is consistent with prior studies of thin disks, which identify a distinct planar flutter regime separate from the fully three-dimensional tumbling \citep{Auguste2013FallingDisks}, as well as the largely planar descent trajectories observed for kirigami parachutes in free-fall experiments \citep{Lamoureux2025Kirigami-inspiredReconfiguration}. We therefore restrict Eq.~\ref{eq:motion} to the three planar degrees of freedom, vertical and horizontal velocity $\bm u_\mathcal{B}$ and pitch motion $\theta_\mathcal{B}$, appropriate to this regime.
+Our kirigami shape has mirror symmetry in the downstream view, Fig.~\ref{fig:schematic}(a), and therefore eqs.~\ref{eq:navier-strokes} and \ref{eq:motion} admit an exact solution with the descent motion limited to one vertical plane as long as the initial perturbation is confined to that plane. This reduction is consistent with prior studies of thin disks, which identify a distinct planar flutter regime separate from the fully three-dimensional tumbling \citep{Auguste2013FallingDisks}, as well as the largely planar descent trajectories observed for kirigami parachutes in free-fall experiments \citep{Lamoureux2025Kirigami-inspiredReconfiguration}. We therefore restrict Eq.~\ref{eq:motion} to the three planar degrees of freedom, vertical and horizontal velocity $\bm u_\mathcal{B}$ and pitch motion $\theta_\mathcal{B}$, Fig.~\ref{fig:schematic}(b), appropriate to this regime.
 
 \subsection{Boundary conditions}
 These equations are supplemented with the no-slip body boundary condition

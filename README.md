@@ -32,7 +32,7 @@ julia --project -t auto figures/figures.jl
 | `scripts/sphere.jl` | `sphere_*.jld2` | `figure_A2` |
 | `scripts/impulsive_circle.jl` | `ImpCircle_results.jld2` | `figure_A1` |
 
-Fig. 1 is a ParaView rendering of the `deployment_sweep.jl` VTK output and Fig. 2 an Inkscape schematic. `figure_A2` uses GLMakie and needs a display.
+Fig. 1 is drawn by `figures/schematic.py` (exported with Inkscape), Fig. 2 is a ParaView rendering of the `deployment_sweep.jl` VTK output and Fig. 3 an Inkscape schematic. `figure_A2` uses GLMakie and needs a display.
 
 Axial runs use a quarter domain (`src/quarter_domain.jl`), runs with motion in x-y a half domain (`src/half_domain.jl`); both build the parachute in `src/kirigami.jl`. Free-fall dynamics are in `src/free_fall.jl`.
 
