@@ -365,19 +365,21 @@ function figure_A1()
 end
 
 
-# volume rendering of the sphere wake, |ω|R/U on the smallest domain at tU/R=53, with WaterLily's viz!
+# volume rendering of the sphere wake, |ω|R/U on the smallest domain at tU/R=200, with WaterLily's viz!
 function ω_mag!(arr,sim)
     a = sim.flow.σ
     @inside a[I] = WaterLily.ω_mag(I,sim.flow.u)*sim.L/sim.U
     copyto!(arr, a[inside(a)])
 end
 function render_sphere_wake(file=joinpath(figdir,"sphere3_zoom.png"))
-    N = 2^7; sim = make_sphere((5N÷2,N,N);N,R=44)
-    load!(sim; fname="sphere_320x128x128_t53.jld2", dir=datadir)
+    sim = make_sphere((320,176,176);R=44,center=SA[64,88,88])
+    load!(sim; fname="sphere_320x176x176_t200.jld2", dir=datadir)
     GLMakie.activate!() # volume rendering needs GLMakie
     try
-        viz!(sim; f=ω_mag!, img=file, fig=Figure(size=(2926,1154)), colormap=:Blues,
-             colorrange=(0,20), body_color=:white, hidedecorations=true, azimuth=1.5π, elevation=0)
+        fig,ax = viz!(sim; f=ω_mag!, fig=Figure(size=(2926,1610)), colormap=:Blues, colorrange=(0,15),
+                      body=false, hidedecorations=true, azimuth=1.5π, elevation=0)
+        mesh!(ax, Sphere(Point3f(64.5,88.5,88.5), 44f0); color=:white) # a mesh, as viz!'s iso-volume body shows rings
+        save(file, fig)
     finally
         CairoMakie.activate!()
     end
@@ -386,40 +388,43 @@ end
 
 function figure_A2()
     # load the files
-    small = jldopen(joinpath(datadir,"sphere_320x128x128.jld2"))
-    medium = jldopen(joinpath(datadir,"sphere_480x192x192.jld2"))
-    large = jldopen(joinpath(datadir,"sphere_640x256x256.jld2"))
+    narrow = jldopen(joinpath(datadir,"sphere_256x128x128.jld2")) # too narrow, shown for contrast
+    small = jldopen(joinpath(datadir,"sphere_320x176x176.jld2"))
+    medium = jldopen(joinpath(datadir,"sphere_480x264x264.jld2"))
+    large = jldopen(joinpath(datadir,"sphere_640x352x352.jld2"))
     # get a colorscheme
     blues = get(ColorSchemes.Blues, range(0.0, 1.0, length=8))[3:end]
+    colors = [:firebrick, blues[2], blues[4], blues[6]]
     img = load(render_sphere_wake())
-    f = Figure(size=(1000,300), figure_padding=5)
+    f = Figure(size=(820,300), figure_padding=5)
     drag = Axis(f[2, 1], xlabel="Convective time", ylabel="Drag coefficient")
-    labels = ["3.6Dx1.5Dx1.5D","5.5Dx2.2Dx2.2D","7.2Dx2.9Dx2.9D"]
+    labels = ["2.9Dx1.5Dx1.5D","3.6Dx2Dx2D","5.5Dx3Dx3D","7.3Dx4Dx4D"]
     lines = []; labs = []
-    for (i,case,D) in zip([2,4,6],[small,medium,large],[128,192,256])
+    for (c,case,D) in zip(colors,[narrow,small,medium,large],[128,176,264,352])
         t = case["time"]; idx = t .> 100
-        lines!(drag, t, case["drag"], color=blues[i],alpha=0.6)
-        fx, t = case["drag"][idx], t[idx]
+        lines!(drag, t, case["total"], color=c,alpha=0.4)
+        fx, t = case["total"][idx], t[idx]
         CD_mean = sum(fx[2:end].*diff(t))/sum(diff(t))
         println("▷ ΔT [CTU] = $(t[end]-t[1])")
         println("▷ CD mean = $CD_mean")
-        l=hlines!(drag, [CD_mean], color=blues[i], linewidth=2)
+        l=hlines!(drag, [CD_mean], color=c, linewidth=2)
         push!(lines, l)
         push!(labs, (π*44^2)/D^2)
     end
     # image is of size
     nx,ny=size(img')
-    # domain is 3.6Dx1.5D, this means
-    Flow = Axis(f[1:2, 2], aspect = DataAspect(), xlabel="X/R", ylabel="Y/R", xticks=(0:Int(nx÷3.6):nx,["0","2","4","6"]),
-                yticks=(0:ny÷2:ny,["-1.5","0","1.5"]))
-    image!(Flow, img')
+    # domain is 3.6Dx2D, i.e. 7.3Rx4R
+    Flow = Axis(f[2, 2], aspect = DataAspect(), xlabel="X/R", ylabel="Y/R", xticks=(0:Int(nx÷3.6):nx,["0","2","4","6"]),
+                yticks=(0:ny÷2:ny,["-2","0","2"]))
+    image!(Flow, rotr90(img))
     hlines!(drag, [0.394], linestyle=:dash, color=:black, label="Rodriguez et al. (DNS)")
     hlines!(drag, [0.355], linestyle=:dot, color=:black, label="Yun et al. (LES)")
-    xlims!(drag,0,200); ylims!(drag,0.3,0.5)
-    axislegend(drag, position=:rt, labelsize=12, rowgap=0)
-    Legend(f[1,1], lines, map(i->"=$(round(labs[i];digits=3))",1:3), "Blockage ratio πR²/A", labelsize=12, nbanks=3,
+    xlims!(drag,0,200); ylims!(drag,0.25,0.55)
+    axislegend(drag, position=:rb, labelsize=12, rowgap=0)
+    Legend(f[1,1], lines, map(i->"=$(round(labs[i];digits=3))",1:4), "Blockage ratio πR²/A", labelsize=12, nbanks=4,
             framevisible=false, position=:rt, colgap=5, titlegap=0)
-    colsize!(f.layout, 1, Relative(1/4))
+    colsize!(f.layout, 2, Aspect(2, nx/ny)) # same height as the drag axis
+    colgap!(f.layout, 1, 15)
     rowsize!(f.layout, 1, Auto(0.15))
     rowgap!(f.layout, 1, Relative(0.02))
     save(joinpath(figdir,"validation_sphere.png"), f); f
