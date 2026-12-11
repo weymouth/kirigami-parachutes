@@ -37,12 +37,12 @@ Associating As’ad et al 2025 with a body-fitted ALE mesh approach is incorrect
 In general, there are numerous immersed boundary solvers that could resolve the geometry being considered in this work. What is new is the vorticity based approach to enable smaller computational domains.
 \end{comment}
 \response{The domain boundary method is the new contribution, we agree. As a point of clarification, in Lauber \emph{et al.} (2022) we show that only a few immersed boundary method can accurately capture the added-mass force correctly. The method we use is one that was developed specifically to properly deal with these thin, dynamic immersed surfaces under impulsive loads and fluid-structure interaction. There has been some more recent work dealing with these effects in immersed-boundary methods, see 10.1016/j.jcp.2024.113057.
-We have made clear in the manuscript that we rely on this capability of the method.}
+We have made it clear in the manuscript that we rely on this capability of the method.}
 
 \begin{comment}{5}
 The introduction seems to dismiss the use of AMR based on one 2002 paper citation “and others,” while the use of AMR to enable very large domains is a common practice. Unless there is data to support how different a traditional IB/AMR simulation would be for this scenario, the phrasing of this section should be changed. The approach used in the paper is interesting and a useful alternative to IB/AMR/large domains, but the authors have not demonstrated how significant of a difference this really is. Even in Fig. 7, results for the largest domain are nearly identical for the method used in this paper.
 \end{comment}
-\response{Apologies for the confusion. We agree that adaptive mesh refinement is a common and effective way to reach large domains and we did not intend to dismiss it. We have rephrased this sentence in the introduction to make this explicit. Indeed, the two techniques should be complementary, although that's outside the scope of this paper.
+\response{Apologies for the confusion. We agree that adaptive mesh refinement is a common and effective way to reach large domains and we did not intend to dismiss it. We have rephrased this sentence in the introduction to make this explicit. Indeed, the two techniques should be complementary, although that is outside the scope of this paper.
 
 Regarding Fig.~7 (now Fig.~8), the reviewer is correct that conventional reflective conditions recover nearly the same result on the largest domain. This is the point of the comparison: such boundary conditions need a very large domain to do so, while the Biot-Savart condition gives the same result on the smallest grid.}
 
@@ -54,12 +54,12 @@ Fig. 1 – is the $HR$ label correct?
 \begin{comment}{7}
 Lines 93 – 95 are unclear. A schematic showing the symmetry and definition of $\theta_B$, etc should be included.
 \end{comment}
-\response{We have added a schematic as the new Fig.~1. It shows the flat cut pattern with its mirror symmetry planes, the ring width and thickness, and the deployed parachute with the definitions of $\theta_\mathcal{B}$, the deployment height $HR$, the payload and center of mass, and the body velocity. The text at lines 93--95 now refers to this figure.}
+\response{We have added a schematic as the new Fig.~1. It shows the flat cut pattern with its mirror symmetry planes, the ring width and thickness, and the deployed parachute with the definitions of $\theta_\mathcal{B}$, the deployment height, the payload and center of mass, and the body velocity. The text at lines 93--95 now refers to this figure.}
 
 \begin{comment}{8}
 Line 141 – “execute any backend”?
 \end{comment}
-\response{We have adjusted the text to specify that we mean that the code can be executed \emph{on} any backend (i.e. CUDA, Metal, etc.)}
+\response{We have adjusted the text to specify that we mean that the code can be executed \emph{on} any backend (i.e. CPU, CUDA GPU, Apple's Metal GPU, etc.)}
 
 \begin{comment}{9}
 Shorthands like “R = 171 resolution” should be explained first … 171 cells per radius.
